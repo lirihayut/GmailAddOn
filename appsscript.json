@@ -4,7 +4,7 @@
   "runtimeVersion": "V8",
   "addOns": {
     "common": {
-      "name": "Upwind Security Scorer",
+      "name": "Email Security Scorer",
       "logoUrl": "https://www.gstatic.com/images/icons/material/system/1x/security_black_24dp.png",
       "useLocaleFromApp": true
     },

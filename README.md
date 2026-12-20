@@ -74,3 +74,13 @@ AddOn/
 5. **Analyze Emails**
    Open any email in Gmail and click the **Email Security Scorer** icon in the sidebar
 
+
+
+## AI Model Layer
+
+The add-on sends sender, subject, body, links, and the SPF result parsed from
+raw headers to the Node.js scoring engine, which combines an AI model
+classification with VirusTotal threat intelligence and deterministic rules
+into an explainable 0–100 risk score. The card shows the combined verdict,
+the AI model score and confidence, the rules/threat-intel score, and the
+reasons behind the verdict.

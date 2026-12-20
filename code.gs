@@ -24,10 +24,11 @@ function buildSecurityCard(e) {
 
     // Prepare the payload to send to our Backend Analysis Engine
     var payload = {
-      sender: cleanSender, 
+      sender: cleanSender,
+      subject: message.getSubject(),
       body: body,
       links: extractLinks(body), // Extract all links for VirusTotal scanning
-      headers: { "x-spf": "pass" } // Simulation: In a real app, we would parse raw headers
+      headers: { "x-spf": extractSpfResult(message) }
     };
 
     // 3. Send data to the Node.js Backend via HTTP POST
@@ -75,6 +76,16 @@ function createResultCard(data, senderEmail) {
     .addWidget(CardService.newTextParagraph()
       .setText("<b>Risk Score:</b> " + data.score + "/100"));
 
+  // AI model layer: show how the combined score was formed
+  if (data.ai) {
+    section.addWidget(CardService.newTextParagraph()
+      .setText("<b>AI Model:</b> " + data.ai.model +
+               " (score " + data.ai.aiScore + "/100, confidence " +
+               Math.round(data.ai.confidence * 100) + "%)"));
+    section.addWidget(CardService.newTextParagraph()
+      .setText("<b>Rules & Threat Intel:</b> " + data.ai.ruleScore + "/100"));
+  }
+
   // Add analysis details (reasons) if available
   if (data.reasons && data.reasons.length) {
     section.addWidget(CardService.newTextParagraph().setText("<b>Analysis Details:</b>"));
@@ -101,7 +112,7 @@ function createResultCard(data, senderEmail) {
   return CardService.newCardBuilder()
     .setHeader(
       CardService.newCardHeader()
-        .setTitle("🛡️ Upwind Security")
+        .setTitle("🛡️ Email Security")
         .setSubtitle("Scanner Active")
     )
     .addSection(section)
@@ -144,6 +155,21 @@ function toggleBlacklist(e) {
  */
 function extractLinks(text) {
   return text.match(/https?:\/\/[^\s>"]+/g) || [];
+}
+
+/**
+ * Parses the SPF result from Authentication-Results in the raw headers.
+ * Returns "pass", "fail", or "none" when no result is present.
+ */
+function extractSpfResult(message) {
+  try {
+    var raw = message.getRawContent();
+    var match = raw.match(/spf=(pass|fail|softfail|neutral|none)/i);
+    if (!match) return "none";
+    return match[1].toLowerCase() === "pass" ? "pass" : "fail";
+  } catch (e) {
+    return "none";
+  }
 }
 
 /**
