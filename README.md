@@ -1,5 +1,5 @@
 
-#  Upwind Email Security Scorer (Gmail Add-on)
+#  Email Security Scorer (Gmail Add-on)
 
 A native Gmail Add-on that provides a **security intelligence layer** directly inside your inbox. It allows users to analyze email risks and manage their security posture without leaving Gmail.
 
@@ -72,5 +72,5 @@ AddOn/
    * Install the Add-on to your Gmail account
 
 5. **Analyze Emails**
-   Open any email in Gmail and click the **Upwind Security Scorer** icon in the sidebar
+   Open any email in Gmail and click the **Email Security Scorer** icon in the sidebar
 
